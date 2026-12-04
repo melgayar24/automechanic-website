@@ -12,6 +12,7 @@
 <link rel="alternate" hreflang="ar" href="https://automechanicegypt.com/">
 <link rel="alternate" hreflang="en" href="https://automechanicegypt.com/en/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Auto Mechanic","alternateName":"اوتوميكانيك","url":"https://automechanicegypt.com/","email":"info@automechanic-eg.com","telephone":"+201113005090","slogan":"We value your car","address":{"@type":"PostalAddress","streetAddress":"4 Dr Soliman Square, Dokki","addressLocality":"Giza","addressCountry":"EG"},"areaServed":["Sheikh Zayed","6th of October"],"sameAs":["https://www.instagram.com/automechanic_tech","https://www.linkedin.com/company/automechanic-eg/"]}</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -360,6 +361,16 @@ html[dir=ltr] .shade{background:linear-gradient(0deg,#06142a 0%,rgba(6,20,42,0) 
 @media (max-width:1100px){#services .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:960px){.appg{grid-template-columns:1fr}.appg .phone{order:-1}}
 @media (max-width:560px){#services .grid3,.contact-cards,.feats{grid-template-columns:1fr}.phone{width:min(310px,100%)}}
+#amap{min-height:420px;z-index:0}
+#amap .leaflet-tile-pane{filter:saturate(.6)}
+.leaflet-container{background:#0A1C38;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+.mk-live{width:22px;height:22px;border-radius:50%;background:var(--turq);border:3px solid #06142a;box-shadow:0 0 0 0 rgba(59,219,192,.7);animation:pulse 1.8s infinite}
+.mk-soon{width:12px;height:12px;border-radius:50%;background:#8E7BD9;border:2px solid #06142a;opacity:.9}
+.leaflet-tooltip.tt{background:rgba(6,20,42,.9);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;font-weight:600;font-size:13px;padding:4px 10px;box-shadow:none}
+.leaflet-tooltip.tt.live{border-color:var(--turq);color:var(--turq);font-size:15px}
+.leaflet-tooltip.tt:before{display:none}
+.maplegend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--soft)}
+.maplegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -585,23 +596,7 @@ html[dir=ltr] .shade{background:linear-gradient(0deg,#06142a 0%,rgba(6,20,42,0) 
 <h3 class="rv" style="margin-bottom:14px" data-en="Coming soon">قريبًا</h3>
 <div class="chips rv d1" id="soon"></div>
 </div>
-<div class="map rv d2">
-<svg viewBox="0 0 400 400" aria-label="Map of Cairo and Giza areas">
-<defs><radialGradient id="rg"><stop offset="0" stop-color="#3BDBC0" stop-opacity=".5"/><stop offset="1" stop-color="#3BDBC0" stop-opacity="0"/></radialGradient></defs>
-<path d="M210 0 C200 80 230 140 205 200 C185 250 215 320 200 400" stroke="#1B3A63" stroke-width="14" fill="none"/>
-<g fill="#1B3A63">
-<circle cx="250" cy="130" r="7"/><circle cx="275" cy="155" r="7"/><circle cx="235" cy="175" r="7"/><circle cx="230" cy="215" r="7"/><circle cx="250" cy="250" r="7"/>
-<circle cx="300" cy="200" r="7"/><circle cx="330" cy="185" r="7"/><circle cx="345" cy="150" r="7"/><circle cx="320" cy="110" r="7"/><circle cx="355" cy="95" r="7"/><circle cx="375" cy="230" r="7"/>
-<circle cx="190" cy="190" r="7"/><circle cx="175" cy="170" r="7"/><circle cx="165" cy="215" r="7"/><circle cx="150" cy="235" r="7"/><circle cx="120" cy="250" r="7"/>
-</g>
-<circle cx="85" cy="185" r="60" fill="url(#rg)"><animate attributeName="r" values="40;70;40" dur="3s" repeatCount="indefinite"/></circle>
-<circle cx="70" cy="245" r="60" fill="url(#rg)"><animate attributeName="r" values="70;40;70" dur="3s" repeatCount="indefinite"/></circle>
-<circle cx="85" cy="185" r="12" fill="#3BDBC0"/><circle cx="70" cy="245" r="12" fill="#3BDBC0"/>
-<text x="85" y="160" fill="#F4F2FA" font-size="15" font-weight="700" text-anchor="middle" font-family="IBM Plex Sans Arabic" class="mlab" data-ar="الشيخ زايد" data-en2="Sheikh Zayed">الشيخ زايد</text>
-<text x="70" y="280" fill="#F4F2FA" font-size="15" font-weight="700" text-anchor="middle" font-family="IBM Plex Sans Arabic" class="mlab" data-ar="٦ أكتوبر" data-en2="6th of October">٦ أكتوبر</text>
-<text x="300" y="70" fill="#B9C3D6" font-size="13" text-anchor="middle" font-family="IBM Plex Sans Arabic" class="mlab" data-ar="قريبًا" data-en2="Coming soon">قريبًا</text>
-</svg>
-</div>
+<div class="rv d2"><div class="map" id="amap" role="img" aria-label="Map of Cairo and Giza service areas"></div><div class="maplegend"><span><i style="background:var(--turq)"></i><span data-en="Launching first">بنبدأ بيها</span></span><span><i style="background:#8E7BD9"></i><span data-en="Coming soon">قريبًا</span></span></div></div>
 </div>
 </section>
 
@@ -735,37 +730,51 @@ html[dir=ltr] .shade{background:linear-gradient(0deg,#06142a 0%,rgba(6,20,42,0) 
 
 <a class="wa" href="https://wa.me/201113005090" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 const brands=[["Hyundai","هيونداي"],["Kia","كيا"],["Toyota","تويوتا"],["Nissan","نيسان"],["Chevrolet","شيفروليه"],["Suzuki","سوزوكي"],["Renault","رينو"],["Peugeot","بيجو"],["Skoda","سكودا"],["MG","إم جي"],["Chery","شيري"],["BYD","بي واي دي"],["Geely","جيلي"],["Opel","أوبل"],["Fiat","فيات"],["Mitsubishi","ميتسوبيشي"],["Jetour","جيتور"],["BMW","بي إم دبليو"],["Mercedes","مرسيدس"],["Audi","أودي"],["Porsche","بورشه"],["Land Rover","لاند روفر"],["Volvo","فولفو"],["Lexus","لكزس"],["Jaguar","جاكوار"],["Tesla","تسلا"]];
-const live=[["Sheikh Zayed","الشيخ زايد"],["6th of October","٦ أكتوبر"]];
-const soon=[["New Cairo","التجمع الخامس"],["Al Rehab","الرحاب"],["Madinaty","مدينتي"],["El Shorouk","الشروق"],["Obour","العبور"],["Badr City","مدينة بدر"],["New Capital","العاصمة الإدارية"],["Heliopolis","مصر الجديدة"],["Nasr City","مدينة نصر"],["Zamalek","الزمالك"],["Manial","المنيل"],["Maadi","المعادي"],["Mokattam","المقطم"],["Hadayek October","حدائق أكتوبر"],["Mohandessin","المهندسين"],["Dokki","الدقي"],["Agouza","العجوزة"],["Haram / Faisal","الهرم / فيصل"]];
+const live=[["Sheikh Zayed","الشيخ زايد",30.044,30.976],["6th of October","٦ أكتوبر",29.955,30.927]];
+const soon=[["New Cairo","التجمع الخامس",30.03,31.47],["Al Rehab","الرحاب",30.06,31.492],["Madinaty","مدينتي",30.097,31.64],["El Shorouk","الشروق",30.143,31.611],["Obour","العبور",30.226,31.474],["Badr City","مدينة بدر",30.137,31.715],["New Capital","العاصمة الإدارية",30.02,31.76],["Heliopolis","مصر الجديدة",30.091,31.322],["Nasr City","مدينة نصر",30.057,31.345],["Zamalek","الزمالك",30.062,31.22],["Manial","المنيل",30.02,31.228],["Maadi","المعادي",29.96,31.257],["Mokattam","المقطم",30.012,31.3],["Hadayek October","حدائق أكتوبر",29.93,31.04],["Mohandessin","المهندسين",30.056,31.2],["Dokki","الدقي",30.038,31.211],["Agouza","العجوزة",30.058,31.212],["Haram / Faisal","الهرم / فيصل",30.0,31.16]];
 const svcs=[["Car wash","غسيل"],["Oil & filter","زيت وفلتر"],["Battery","بطارية"],["Tyres","كاوتش"],["Inspection & repair","فحص وإصلاح"],["Body & paint","سمكرة ودهان"],["Detailing","تلميع وعناية"],["Car protection","حماية العربية"],["Tow / roadside","ونش / طوارئ"]];
-let L='ar';
-const t=p=>L==='ar'?p[1]:p[0];
+let LG='ar';
+const t=p=>LG==='ar'?p[1]:p[0];
 function render(){
  const half=brands.slice(0,13),half2=brands.slice(13);
  const row=a=>(a.concat(a)).map(b=>`<span class="brand">${t(b)}</span>`).join('');
  document.getElementById('b1').innerHTML=row(half);document.getElementById('b2').innerHTML=row(half2);
- document.getElementById('soon').innerHTML=soon.map(a=>`<span class="chip">${t(a)}<em>${L==='ar'?'قريبًا':'soon'}</em></span>`).join('');
- const opts=`<option value="" disabled selected>${L==='ar'?'اختار':'Choose'}</option><optgroup label="${L==='ar'?'بنبدأ بيها':'Launching first'}">${live.map(a=>`<option>${t(a)}</option>`).join('')}</optgroup><optgroup label="${L==='ar'?'قريبًا':'Coming soon'}">${soon.map(a=>`<option>${t(a)}</option>`).join('')}</optgroup>`;
+ document.getElementById('soon').innerHTML=soon.map(a=>`<span class="chip">${t(a)}<em>${LG==='ar'?'قريبًا':'soon'}</em></span>`).join('');
+ const opts=`<option value="" disabled selected>${LG==='ar'?'اختار':'Choose'}</option><optgroup label="${LG==='ar'?'بنبدأ بيها':'Launching first'}">${live.map(a=>`<option>${t(a)}</option>`).join('')}</optgroup><optgroup label="${LG==='ar'?'قريبًا':'Coming soon'}">${soon.map(a=>`<option>${t(a)}</option>`).join('')}</optgroup>`;
  document.querySelectorAll('.areaSel').forEach(s=>s.innerHTML=opts);
- document.getElementById('brandSel').innerHTML=`<option value="" disabled selected>${L==='ar'?'اختار':'Choose'}</option>`+brands.map(b=>`<option>${t(b)}</option>`).join('')+`<option>${L==='ar'?'ماركة تانية':'Other'}</option>`;
+ document.getElementById('brandSel').innerHTML=`<option value="" disabled selected>${LG==='ar'?'اختار':'Choose'}</option>`+brands.map(b=>`<option>${t(b)}</option>`).join('')+`<option>${LG==='ar'?'ماركة تانية':'Other'}</option>`;
  document.getElementById('svcChecks').innerHTML=svcs.map(s=>`<label><input type="checkbox">${t(s)}</label>`).join('');
 }
 // i18n
 document.querySelectorAll('[data-en]').forEach(e=>e.dataset.ar=e.innerHTML);
 document.getElementById('lang').onclick=()=>{
- L=L==='ar'?'en':'ar';
- document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=L==='ar'?e.dataset.ar:e.dataset.en);
- document.querySelectorAll('.mlab').forEach(e=>e.textContent=L==='ar'?e.dataset.ar:e.dataset.en2);
- document.getElementById('lang').textContent=L==='ar'?'English':'العربية';
+ LG=LG==='ar'?'en':'ar';
+ document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-en]').forEach(e=>e.innerHTMLG=LG==='ar'?e.dataset.ar:e.dataset.en);
+ document.querySelectorAll('.mlab').forEach(e=>e.textContent=LG==='ar'?e.dataset.ar:e.dataset.en2);
+ document.getElementById('lang').textContent=LG==='ar'?'English':'العربية';
  document.body.style.fontFamily="'IBM Plex Sans Arabic',system-ui,sans-serif";
- document.documentElement.style.setProperty('--dir',L==='ar'?-1:1);
+ document.documentElement.style.setProperty('--dir',LG==='ar'?-1:1);
  render();
 };
 document.documentElement.style.setProperty('--dir',-1);
 render();
+// areas map (Leaflet + OpenStreetMap/CARTO tiles, free)
+let amap=null,alayer=null;
+function drawMap(){
+ if(!window.L)return;
+ if(!amap){amap=L.map('amap',{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:16,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(amap);
+  amap.fitBounds([[29.90,30.90],[30.24,31.78]],{padding:[10,10]});}
+ if(alayer)alayer.remove();alayer=L.layerGroup().addTo(amap);
+ soon.forEach(a=>L.marker([a[2],a[3]],{icon:L.divIcon({className:'',html:'<div class="mk-soon"></div>',iconSize:[12,12]})}).bindTooltip(t(a)+' · '+(LG==='ar'?'قريبًا':'soon'),{className:'tt',direction:'top',offset:[0,-6]}).addTo(alayer));
+ live.forEach(a=>L.marker([a[2],a[3]],{icon:L.divIcon({className:'',html:'<div class="mk-live"></div>',iconSize:[22,22]}),zIndexOffset:1000}).bindTooltip(t(a),{className:'tt live',permanent:true,direction:'top',offset:[0,-10]}).addTo(alayer));
+}
+window.addEventListener('load',drawMap);
+document.getElementById('lang').addEventListener('click',drawMap);
 // header + menu
 const hdr=document.getElementById('hdr');
 addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>30));
@@ -789,7 +798,7 @@ document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>b.parentElement.
 document.querySelectorAll('.form form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
  const title=f.querySelector('h3').textContent.trim();const lines=[title];
  f.querySelectorAll('label.f').forEach(l=>{const c=l.querySelector('input,select');const v=c&&c.value.trim();if(v)lines.push(l.querySelector('span').textContent.trim()+': '+v)});
- const sv=[...f.querySelectorAll('.checks input:checked')].map(i=>i.parentElement.textContent.trim());if(sv.length)lines.push((L==='ar'?'الخدمات':'Services')+': '+sv.join('، '));
+ const sv=[...f.querySelectorAll('.checks input:checked')].map(i=>i.parentElement.textContent.trim());if(sv.length)lines.push((LG==='ar'?'الخدمات':'Services')+': '+sv.join('، '));
  const url='https://wa.me/201113005090?text='+encodeURIComponent(lines.join('\n'));
  const w=window.open(url,'_blank','noopener');if(!w)location.href=url;
  f.parentElement.classList.add('sent')}));
@@ -804,7 +813,7 @@ repair:[["Inspection & repair","فحص وإصلاح"],["Brakes, suspension, elec
 let curPick=null;
 window.showPick=function(id){curPick=id;const d=SV[id];const P=document.getElementById('pick');P.hidden=false;P.style.animation='none';P.offsetHeight;P.style.animation='';
 document.getElementById('pTitle').textContent=t(d[0]);document.getElementById('pText').textContent=t(d[1]);document.getElementById('pTag').textContent=t(d[2]);
-document.getElementById('pBtn').textContent=L==='ar'?'بلّغني أول ما الحجز يبدأ':'Notify me when booking opens';
+document.getElementById('pBtn').textContent=LG==='ar'?'بلّغني أول ما الحجز يبدأ':'Notify me when booking opens';
 document.querySelectorAll('[data-pick]').forEach(b=>b.classList.toggle('on',b.dataset.pick===id));document.querySelectorAll('.spot').forEach(b=>b.classList.toggle('on',b.dataset.spot===id));};
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{showPick(b.dataset.pick);window.__show&&window.__show.focusSpot(b.dataset.pick)}));
 document.getElementById('pickX').onclick=()=>{document.getElementById('pick').hidden=true;curPick=null;document.querySelectorAll('[data-pick]').forEach(b=>b.classList.remove('on'))};
