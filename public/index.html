@@ -634,7 +634,7 @@ html[dir=ltr] .shade{background:linear-gradient(0deg,#06142a 0%,rgba(6,20,42,0) 
 </div>
 <button class="btn btn-v" type="submit" data-en="Send registration">ابعت التسجيل</button>
 </form>
-<div class="ok"><div class="big"><svg width="36" height="36" style="color:var(--navy)"><use href="#i-check"/></svg></div><h3 data-en="Thank you!">شكرًا!</h3><p class="s" data-en="We received your registration. Our team will call you soon. (Demo: nothing was sent.)">وصلنا تسجيلك، وفريقنا هيكلمك قريب. (نسخة عرض: مفيش بيانات اتبعتت.)</p></div>
+<div class="ok"><div class="big"><svg width="36" height="36" style="color:var(--navy)"><use href="#i-check"/></svg></div><h3 data-en="Thank you!">شكرًا!</h3><p class="s" data-en="WhatsApp opened with your details. Press send there and our team will call you soon.">اتفتح واتساب ببياناتك. دوس إرسال هناك وفريقنا هيكلمك قريب.</p></div>
 </div>
 </div>
 </section>
@@ -663,7 +663,7 @@ html[dir=ltr] .shade{background:linear-gradient(0deg,#06142a 0%,rgba(6,20,42,0) 
 </div>
 <button class="btn btn-v" type="submit" data-en="Notify me">بلّغني</button>
 </form>
-<div class="ok"><div class="big"><svg width="36" height="36" style="color:var(--navy)"><use href="#i-check"/></svg></div><h3 data-en="You're on the list!">إنت في القائمة!</h3><p class="s" data-en="We'll message you when we open in your area. (Demo: nothing was sent.)">هنبعتلك أول ما نفتح في منطقتك. (نسخة عرض: مفيش بيانات اتبعتت.)</p></div>
+<div class="ok"><div class="big"><svg width="36" height="36" style="color:var(--navy)"><use href="#i-check"/></svg></div><h3 data-en="You're on the list!">إنت في القائمة!</h3><p class="s" data-en="WhatsApp opened with your details. Press send there and we'll message you when we open in your area.">اتفتح واتساب ببياناتك. دوس إرسال هناك وهنبلغك أول ما نفتح في منطقتك.</p></div>
 </div>
 </div>
 </section>
@@ -734,7 +734,6 @@ html[dir=ltr] .shade{background:linear-gradient(0deg,#06142a 0%,rgba(6,20,42,0) 
 </footer>
 
 <a class="wa" href="https://wa.me/201113005090" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
-<div class="demo" data-en="Website demo for Mai">نسخة عرض لمي</div>
 
 <script>
 const brands=[["Hyundai","هيونداي"],["Kia","كيا"],["Toyota","تويوتا"],["Nissan","نيسان"],["Chevrolet","شيفروليه"],["Suzuki","سوزوكي"],["Renault","رينو"],["Peugeot","بيجو"],["Skoda","سكودا"],["MG","إم جي"],["Chery","شيري"],["BYD","بي واي دي"],["Geely","جيلي"],["Opel","أوبل"],["Fiat","فيات"],["Mitsubishi","ميتسوبيشي"],["Jetour","جيتور"],["BMW","بي إم دبليو"],["Mercedes","مرسيدس"],["Audi","أودي"],["Porsche","بورشه"],["Land Rover","لاند روفر"],["Volvo","فولفو"],["Lexus","لكزس"],["Jaguar","جاكوار"],["Tesla","تسلا"]];
@@ -786,8 +785,14 @@ document.querySelectorAll('[data-fq]').forEach(b=>b.onclick=()=>{
  ['fqO','fqC'].forEach(id=>document.getElementById(id).style.display=id===b.dataset.fq?'grid':'none');
 });
 document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
-// forms (demo)
-document.querySelectorAll('.form form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();f.parentElement.classList.add('sent')}));
+// forms: send the details to our WhatsApp
+document.querySelectorAll('.form form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();
+ const title=f.querySelector('h3').textContent.trim();const lines=[title];
+ f.querySelectorAll('label.f').forEach(l=>{const c=l.querySelector('input,select');const v=c&&c.value.trim();if(v)lines.push(l.querySelector('span').textContent.trim()+': '+v)});
+ const sv=[...f.querySelectorAll('.checks input:checked')].map(i=>i.parentElement.textContent.trim());if(sv.length)lines.push((L==='ar'?'الخدمات':'Services')+': '+sv.join('، '));
+ const url='https://wa.me/201113005090?text='+encodeURIComponent(lines.join('\n'));
+ const w=window.open(url,'_blank','noopener');if(!w)location.href=url;
+ f.parentElement.classList.add('sent')}));
 
 // service picker (works with or without 3D)
 const SV={wash:[["Car wash","غسيل العربية"],["Exterior wash and interior cleaning at a time that suits you.","غسيل خارجي وتنظيف داخلي في المعاد اللي يناسبك."],["Fixed price shown","السعر واضح قبل ما تروح"]],
